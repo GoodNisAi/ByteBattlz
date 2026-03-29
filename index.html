@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ByteBattlz</title>
+
+  <!-- Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #38bdf8;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      background: #38bdf8;
+      color: black;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🎮 ByteBattlz</h1>
+  <p>Welcome to the arena.</p>
+
+  <div class="box">
+    <h3>Enter the Game</h3>
+
+    <form id="login-form">
+      <input type="text" placeholder="Username" required><br><br>
+
+      <div class="cf-turnstile" data-sitekey="YOUR_SITE_KEY"></div>
+
+      <button type="submit">Play</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function(e) {
+      const token = document.querySelector('[name="cf-turnstile-response"]');
+
+      if (!token || !token.value) {
+        e.preventDefault();
+        alert("Verify you're human first!");
+        return;
+      }
+
+      e.preventDefault();
+      startGame();
+    });
+
+    function startGame() {
+      document.body.innerHTML = `
+        <h1>🎮 ByteBattlz</h1>
+        <p>Click the button as fast as you can!</p>
+        <button onclick="score++">CLICK ME</button>
+        <p>Score: <span id="score">0</span></p>
+      `;
+
+      window.score = 0;
+
+      setInterval(() => {
+        document.getElementById("score").innerText = score;
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>
